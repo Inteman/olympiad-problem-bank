@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS topics(id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE);
+CREATE TABLE IF NOT EXISTS problems(id INTEGER PRIMARY KEY, topic_id INTEGER NOT NULL REFERENCES topics(id), difficulty INTEGER NOT NULL CHECK(difficulty BETWEEN 1 AND 5), source TEXT NOT NULL, year INTEGER, english TEXT NOT NULL, bengali TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, alias TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS attempts(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), problem_id INTEGER NOT NULL REFERENCES problems(id), solved INTEGER NOT NULL CHECK(solved IN (0,1)), created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX IF NOT EXISTS idx_problems_topic_difficulty ON problems(topic_id,difficulty);
+CREATE INDEX IF NOT EXISTS idx_attempts_user_problem ON attempts(user_id,problem_id);
